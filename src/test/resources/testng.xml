@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="IMDB Automation Test Suite">
+    <test name="IMDB Search and Navigation Test">
+        <classes>
+            <class name="com.imdb.automation.tests.ImdbSearchTest"/>
+        </classes>
+    </test>
+</suite>

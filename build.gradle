@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.11.2'
+}
+
+group = 'com.imdb.automation'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenide for web automation
+    implementation 'com.codeborne:selenide:7.0.4'
+    
+    // TestNG for test framework
+    implementation 'org.testng:testng:7.8.0'
+    
+    // Allure for reporting
+    implementation 'io.qameta.allure:allure-testng:2.24.0'
+    implementation 'io.qameta.allure:allure-selenide:2.24.0'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
+    
+    // WebDriver Manager
+    implementation 'io.github.bonigarcia:webdrivermanager:5.6.2'
+}
+
+test {
+    useTestNG()
+    systemProperties = System.properties
+    
+    // Allure results directory
+    systemProperty 'allure.results.directory', 'build/allure-results'
+    
+    // TestNG suite file
+    suites 'src/test/resources/testng.xml'
+}
+
+allure {
+    report {
+        version.set('2.24.0')
+    }
+    adapter {
+        aspectjWeaver.set(true)
+        frameworks {
+            testng {
+                adapterVersion.set('2.24.0')
+            }
+        }
+    }
+}
+
+tasks.register('generateAllureReport', io.qameta.allure.gradle.task.AllureReport) {
+    dependsOn test
+}
+
+// Task to serve Allure report
+tasks.register('serveAllureReport', io.qameta.allure.gradle.task.AllureServe) {
+    dependsOn generateAllureReport
+}
