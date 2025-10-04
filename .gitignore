@@ -8,7 +8,6 @@ gradle-app.setting
 # IDE
 .idea/
 *.iml
-*.ipr
 *.iws
 .vscode/
 .settings/
@@ -20,21 +19,16 @@ gradle-app.setting
 Thumbs.db
 
 # Test Results
-test-output/
-allure-results/
-screenshots/
-
-# Logs
 *.log
-
-# Temporary files
-*.tmp
-*.temp
+screenshots/
+allure-results/
+test-output/
 
 # Java
 *.class
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
 
-# Reports
-reports/
+# Temporary files
+*.tmp
+*.temp

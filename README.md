@@ -26,6 +26,10 @@ The automated test performs the following steps:
 ## Prerequisites
 
 1. **Java 17** - Make sure Java 17 is installed and JAVA_HOME is set
+   - **macOS**: Install via Homebrew: `brew install openjdk@17`
+   - **Windows**: Download from [Oracle](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html) or [OpenJDK](https://adoptium.net/)
+   - **Linux**: Install via package manager: `sudo apt install openjdk-17-jdk` (Ubuntu/Debian)
+   - Set JAVA_HOME: `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk` (adjust path as needed)
 2. **Chrome Browser** - The tests are configured to run on Chrome
 3. **Git** - For cloning the repository
 
@@ -171,7 +175,3 @@ This project can be easily integrated with CI/CD pipelines:
 4. Add tests for new functionality
 5. Ensure all tests pass
 6. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License.

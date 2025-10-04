@@ -5,6 +5,7 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.CollectionCondition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 /**
@@ -17,10 +18,41 @@ public class ImdbHomePage {
     private final SelenideElement searchButton = $("#suggestion-search-button");
     private final ElementsCollection searchDropdownItems = $$(".react-autosuggest__suggestions-list li");
     private final SelenideElement searchDropdown = $(".react-autosuggest__suggestions-container");
+    
+    // Cookie consent locators
+    private final SelenideElement cookieAcceptButton = $("button[data-testid='accept-button']");
+    private final SelenideElement cookieAcceptButtonAlt = $("button:contains('Accept')");
+    private final SelenideElement cookieAcceptButtonAlt2 = $(".sp_choice_type_11");
+    private final SelenideElement cookieBanner = $("[data-testid='consent-banner']");
 
     @Step("Open IMDB home page")
     public ImdbHomePage openHomePage() {
         open("https://www.imdb.com");
+        handleCookieConsent();
+        return this;
+    }
+
+    @Step("Handle cookie consent banner")
+    public ImdbHomePage handleCookieConsent() {
+        // Wait a bit for the cookie banner to appear 
+        sleep(2000);
+        
+        // Try different selectors for the accept button
+        if (cookieAcceptButton.exists()) {
+            System.out.println("Found cookie accept button with data-testid");
+            cookieAcceptButton.click();
+        } else if (cookieAcceptButtonAlt.exists()) {
+            System.out.println("Found cookie accept button with text 'Accept'");
+            cookieAcceptButtonAlt.click();
+        } else if (cookieAcceptButtonAlt2.exists()) {
+            System.out.println("Found cookie accept button with class sp_choice_type_11");
+            cookieAcceptButtonAlt2.click();
+        } else {
+            System.out.println("No cookie consent banner found or already accepted");
+        }
+        
+        // Wait a bit after clicking to ensure the banner disappears
+        sleep(1000);
         return this;
     }
 

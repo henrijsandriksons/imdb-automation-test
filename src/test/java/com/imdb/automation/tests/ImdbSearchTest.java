@@ -57,4 +57,41 @@ public class ImdbSearchTest extends BaseTest {
         // Step 8: Verify that correct profile have opened
         actorPage.verifyCorrectProfileOpened();
     }
+
+    @Test(description = "IMDB Search QA Movie and Navigate to Movie and Actor Profile")
+    @Story("Search for QA movie, navigate to cast section and actor profile")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("This test verifies the complete flow of searching for 'QA movie' on IMDB, " +
+                "navigating to Cast & Crew section, verifying cast information, and accessing Javier Bardem's profile")
+    public void testImdbSearchQAMovieAndNavigation() {
+        
+        // Step 1: Open imdb.com
+        ImdbHomePage homePage = new ImdbHomePage();
+        homePage.openHomePage();
+        
+        // Step 2: Search for "QA movie" with the search bar
+        homePage.searchFor("QA movie");
+        
+        // Step 3: When dropdown opens, save the name of the first title
+        homePage.waitForDropdown();
+        String firstTitleFromDropdown = homePage.getFirstTitleFromDropdown();
+        
+        // Step 4: Click on the first title
+        MovieDetailsPage moviePage = homePage.clickFirstTitle();
+        
+        // Step 5: Verify that page title matches the one saved from the dropdown
+        moviePage.verifyPageTitle(firstTitleFromDropdown);
+        
+        // Step 6: Click on Cast & Crew tab and wait for page to load
+        moviePage.clickCastAndCrewTab();
+        
+        // Step 7: Verify there are more than 3 members in the cast section
+        moviePage.verifyTopCastHasMoreThanThreeMembers();
+        
+        // Step 8: Click on the 3rd profile in the cast section (should be Javier Bardem)
+        ActorProfilePage actorPage = moviePage.clickThirdCastMember();
+        
+        // Step 9: Verify that correct profile (Javier Bardem) is opened
+        actorPage.verifyCorrectProfileOpened();
+    }
 }

@@ -34,14 +34,13 @@ dependencies {
 }
 
 test {
-    useTestNG()
+    useTestNG {
+        suites 'src/test/resources/testng.xml'
+    }
     systemProperties = System.properties
     
     // Allure results directory
     systemProperty 'allure.results.directory', 'build/allure-results'
-    
-    // TestNG suite file
-    suites 'src/test/resources/testng.xml'
 }
 
 allure {
@@ -58,11 +57,5 @@ allure {
     }
 }
 
-tasks.register('generateAllureReport', io.qameta.allure.gradle.task.AllureReport) {
-    dependsOn test
-}
-
-// Task to serve Allure report
-tasks.register('serveAllureReport', io.qameta.allure.gradle.task.AllureServe) {
-    dependsOn generateAllureReport
-}
+// Allure tasks will be available via the allure plugin
+// Use: ./gradlew allureReport and ./gradlew allureServe
